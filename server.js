@@ -17,6 +17,7 @@
 
 require("dotenv").config();
 const express = require("express");
+const helmet = require('helmet');
 const cors = require("cors");
 const cron = require("node-cron");
 
@@ -34,6 +35,7 @@ const engineRouter = require("./routes/engine");
 const { getClient } = require("./cache");
 
 const app = express();
+app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false, crossOriginOpenerPolicy: false, crossOriginResourcePolicy: { policy: 'cross-origin' }, xFrameOptions: false }));
 app.use(cors());
 app.use(express.json());
 
